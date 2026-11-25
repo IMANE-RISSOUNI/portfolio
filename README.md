@@ -22,7 +22,8 @@ Run `npm run build` and then `npm run start` to serve the production build from 
 - `src/app/[locale]/` renders the English and French interface at `/en` and `/fr`. `src/proxy.ts` redirects unprefixed requests using the `NEXT_LOCALE` cookie, then `Accept-Language`, then English. API routes and public assets keep their original URLs.
 - `src/i18n/dictionaries/` holds the interface copy. Add the string to `en.ts`, add the corresponding French key to `fr.ts`, then use the active dictionary value in the component. Portfolio data is still shared between locales.
 - `src/lib/theme.ts`, `src/components/navbar/theme-toggle.tsx`, and `src/app/globals.css` handle first paint, the Light → Dark → System toggle, and theme tokens. The saved preference uses the `theme` local storage key.
-- Replace the placeholder IR monogram in `src/components/logo.tsx` and the original illustration in `src/components/hero-illustration.tsx`. The editable About introduction lives in the two dictionaries.
+- Replace the hero illustration in `src/components/hero-illustration.tsx`. The editable About introduction lives in the two dictionaries.
+- The IR logo paths live in `src/components/logo.tsx` and the standalone favicon `src/app/icon.svg`. To replace the mark, swap the paths in both files and update `--logo-main` and `--logo-accent` in `src/app/globals.css`, the favicon palettes, and `logoLight` for the Apple and social images.
 
 ## Scripts
 
