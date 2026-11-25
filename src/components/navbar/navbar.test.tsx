@@ -27,6 +27,13 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+it("renders the decorative owner logo alongside the visible name", () => {
+  render(<Navbar {...profile} text={en} locale="en" />);
+  const brand = screen.getByRole("link", { name: /Imane Rissouni/ });
+  expect(brand.textContent).toContain(profile.name);
+  expect(brand.querySelector('svg[aria-hidden="true"] #main')).not.toBeNull();
+});
+
 it("opens the contact menu, binds both links and restores focus on Escape or outside click", () => {
   render(<ContactMenu {...profile} text={en.nav} />);
   const trigger = screen.getByRole("button", { name: en.nav.conversation });

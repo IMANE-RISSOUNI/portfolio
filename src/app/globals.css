@@ -9,6 +9,8 @@
   --line: #cdd5e3;
   --accent: #2f4bff;
   --accent-ink: #ffffff;
+  --logo-main: #093789;
+  --logo-accent: #55bdfb;
   --status: #16834c;
   --nav-height: 4.25rem;
   --art-backdrop: #e0e6f8;
@@ -34,6 +36,8 @@
   --line: #2a3550;
   --accent: #8ea0ff;
   --accent-ink: #0f1524;
+  --logo-main: #5b8cff;
+  --logo-accent: #a5e1ff;
   --status: #57cd91;
   --art-backdrop: #202944;
   --art-halo: #594437;
@@ -162,6 +166,13 @@ p {
 
 .brand svg {
   flex: none;
+  background: var(--bg);
+  border-radius: 0.375rem;
+  padding: 0.1875rem;
+}
+
+:root[data-theme="dark"] .brand svg {
+  background: transparent;
 }
 
 .nav-icon {
