@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import { Bricolage_Grotesque, Source_Serif_4 } from "next/font/google";
 import { notFound } from "next/navigation";
 import { isLocale, locales } from "@/i18n/locales";
 import { themeScript } from "@/lib/theme";
+import { siteUrl } from "../site-url";
 import "../globals.css";
 
 const headings = Bricolage_Grotesque({
@@ -11,6 +13,7 @@ const headings = Bricolage_Grotesque({
 const body = Source_Serif_4({ subsets: ["latin"], variable: "--font-body" });
 
 export const dynamicParams = false;
+export const metadata: Metadata = { metadataBase: new URL(siteUrl) };
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

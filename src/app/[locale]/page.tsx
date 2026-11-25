@@ -37,6 +37,12 @@ export async function generateMetadata({
     description,
     alternates: { canonical, languages: localeAlternates },
     openGraph: { type: "website", url: canonical, title, description },
+    twitter: {
+      card: "summary_large_image",
+      images: [
+        { url: `/${locale}/opengraph-image`, alt: "Imane Rissouni — IR" },
+      ],
+    },
   };
 }
 
