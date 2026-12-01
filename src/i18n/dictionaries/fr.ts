@@ -32,7 +32,6 @@ export const fr = {
   skip: "Aller au contenu",
   hero: {
     headline: "Let's cook.",
-    byline: "Carnet d’ingénierie",
     introduction:
       "Je suis {name}, ingénieure backend. Je développe des API, des applications full-stack et des produits intégrant l’IA.",
     work: "Voir mes projets",

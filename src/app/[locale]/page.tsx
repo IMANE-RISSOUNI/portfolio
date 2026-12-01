@@ -57,8 +57,6 @@ export default async function Home({ params }: LocalePageProps) {
       </a>
       <Navbar
         name={profile.name}
-        email={profile.email}
-        linkedin={profile.links.linkedin}
         locale={locale}
         text={{ nav: text.nav, theme: text.theme, language: text.language }}
       />

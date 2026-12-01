@@ -13,7 +13,6 @@ export function Hero({
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <p className="byline">{text.byline}</p>
         <h1 id="hero-title">{text.headline}</h1>
         <p className="hero-bio">
           {text.introduction.replace("{name}", profile.name.split(" ")[0])}

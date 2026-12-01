@@ -30,7 +30,6 @@ export const en = {
   skip: "Skip to content",
   hero: {
     headline: "Let's cook.",
-    byline: "Engineering fieldnotes",
     introduction:
       "I’m {name}, a backend engineer building APIs, full-stack applications, and AI-powered products.",
     work: "See my work",

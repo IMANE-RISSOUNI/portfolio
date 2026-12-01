@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/locales";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { Logo } from "../logo";
-import { ContactLinks, ContactMenu } from "./contact-menu";
 import { LanguageToggle } from "./language-toggle";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -19,14 +18,10 @@ const desktopQuery = "(min-width: 1024px)";
 
 export function Navbar({
   name,
-  email,
-  linkedin,
   locale,
   text,
 }: {
   name: string;
-  email: string;
-  linkedin: string;
   locale: Locale;
   text: Pick<Dictionary, "nav" | "language" | "theme">;
 }) {
@@ -34,10 +29,8 @@ export function Navbar({
   const [active, setActive] = useState<string>();
   const header = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const mobileContact = useRef<HTMLDetailsElement>(null);
 
   function closeMobile() {
-    if (mobileContact.current) mobileContact.current.open = true;
     setOpen(false);
     trigger.current?.focus();
   }
@@ -83,8 +76,6 @@ export function Navbar({
     }
     return () => observer.disconnect();
   }, []);
-
-  const contact = { text: text.nav, email, linkedin };
 
   return (
     <header
@@ -141,15 +132,15 @@ export function Navbar({
           <div className="nav-controls">
             <LanguageToggle locale={locale} text={text.language} />
             <ThemeToggle text={text.theme} />
-            <ContactMenu {...contact} />
-            <details className="mobile-contact" ref={mobileContact} open>
-              <summary className="button primary">
-                {text.nav.conversation}
-              </summary>
-              <div className="mobile-contact-links">
-                <ContactLinks {...contact} onChoose={closeMobile} />
-              </div>
-            </details>
+            <a
+              className="conversation-link"
+              href="#contact"
+              onClick={() => {
+                if (open) closeMobile();
+              }}
+            >
+              {text.nav.conversation}
+            </a>
           </div>
         </div>
       </div>

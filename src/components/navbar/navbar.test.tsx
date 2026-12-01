@@ -2,7 +2,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { en } from "../../i18n/dictionaries/en";
-import { ContactMenu } from "./contact-menu";
 import { Navbar } from "./navbar";
 
 const profile = {
@@ -34,27 +33,14 @@ it("renders the decorative owner logo alongside the visible name", () => {
   expect(brand.querySelector('svg[aria-hidden="true"] #main')).not.toBeNull();
 });
 
-it("opens the contact menu, binds both links and restores focus on Escape or outside click", () => {
-  render(<ContactMenu {...profile} text={en.nav} />);
-  const trigger = screen.getByRole("button", { name: en.nav.conversation });
-  expect(trigger.getAttribute("aria-expanded")).toBe("false");
-  fireEvent.click(trigger);
-  expect(trigger.getAttribute("aria-expanded")).toBe("true");
-  const email = screen.getByRole("menuitem", { name: en.nav.email });
-  const linkedin = screen.getByRole("menuitem", { name: en.nav.linkedin });
-  expect(email.getAttribute("href")).toBe(`mailto:${profile.email}`);
-  expect(linkedin.getAttribute("href")).toBe(profile.linkedin);
-  expect(linkedin.getAttribute("target")).toBe("_blank");
-  expect(linkedin.getAttribute("rel")).toBe("noopener noreferrer");
-  expect(document.activeElement).toBe(email);
-  fireEvent.keyDown(email, { key: "Escape" });
-  expect(trigger.getAttribute("aria-expanded")).toBe("false");
-  expect(document.activeElement).toBe(trigger);
-
-  fireEvent.click(trigger);
-  fireEvent.click(document.body);
-  expect(trigger.getAttribute("aria-expanded")).toBe("false");
-  expect(document.activeElement).toBe(trigger);
+it("links the conversation action to Contact and closes the mobile menu", () => {
+  render(<Navbar {...profile} text={en} locale="en" />);
+  const toggle = screen.getByRole("button", { name: en.nav.open });
+  fireEvent.click(toggle);
+  const link = screen.getByRole("link", { name: en.nav.conversation });
+  expect(link.getAttribute("href")).toBe("#contact");
+  fireEvent.click(link);
+  expect(toggle.getAttribute("aria-expanded")).toBe("false");
 });
 
 it("toggles the mobile dropdown and closes after a section link", () => {
