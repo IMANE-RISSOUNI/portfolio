@@ -7,6 +7,7 @@ export const fr = {
       "Découvrez les projets d’Imane Rissouni en développement backend, en applications full-stack et en IA appliquée.",
   },
   nav: {
+    menu: "Menu",
     label: "Navigation principale",
     home: "Retour en haut de la page",
     open: "Ouvrir le menu",
@@ -31,16 +32,15 @@ export const fr = {
   skip: "Aller au contenu",
   hero: {
     headline: "Let's cook.",
+    byline: "Carnet d’ingénierie",
     introduction:
-      "Je construis des backends, je livre des apps full-stack et je rends l'IA vraiment utile.",
-    availability: "Ouverte aux nouvelles opportunités",
+      "Je suis {name}, ingénieure backend. Je développe des API, des applications full-stack et des produits intégrant l’IA.",
     work: "Voir mes projets",
     resume: "Télécharger mon CV",
   },
   about: {
-    // Placeholder introduction for the owner to replace.
     introduction:
-      "Je suis ingénieure logicielle, diplômée d’État en ingénierie informatique de l’ENIAD-B, avec une spécialisation en génie logiciel, IA, DevOps et bases de données. Lors de mes stages chez Smart Maroc AI, OCP Group et GM-Soft, j’ai développé des API REST et des applications full-stack avec FastAPI, ASP.NET Core, React et PostgreSQL.",
+      "Je suis ingénieure logicielle, spécialisée dans le développement backend et les applications intégrant l’IA. Je suis titulaire d’un diplôme d’ingénieure d’État en ingénierie informatique de l’ENIAD-B. Lors de mes stages chez Smart Maroc AI et OCP Group, j’ai développé des API REST sécurisées et contribué au backend d’un assistant RH intégrant l’IA. Je m’appuie sur FastAPI, ASP.NET Core, PostgreSQL et Docker pour concevoir des services fiables au sein d’applications full-stack.",
     basedIn: "Basée à",
     languages: "Langues",
     spoken: "Arabe, français, anglais",
@@ -51,6 +51,12 @@ export const fr = {
   },
   demo: "Démo en ligne",
   demoFor: "Démo en ligne de",
+  selectedWork: "Projets choisis",
+  contactHeading: "Contactez-moi.",
+  projectCarousel: {
+    page: "Aller à la diapositive",
+    placeholder: "Capture d’écran à venir",
+  },
   present: "Aujourd’hui",
   github: "GitHub",
   footer: "Pied de page",

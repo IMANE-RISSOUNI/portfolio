@@ -66,3 +66,25 @@ it("renders single-year, ongoing, and completed experience dates", () => {
   expect(html).toContain(">2023 – Present</span>");
   expect(html).toContain(">2023 – 2025</span>");
 });
+
+it("features NexaOCP even when its published sort order places it last", () => {
+  const base = {
+    stack: ["React"],
+    visible: true,
+    description: "A project at OCP Group.",
+  };
+  const html = renderToStaticMarkup(
+    <Projects
+      text={en}
+      organizations={["OCP Group"]}
+      projects={[
+        { ...base, title: "Task-Mate", sortOrder: 1 },
+        { ...base, title: "NexaOCP", sortOrder: 2 },
+      ]}
+    />,
+  );
+  expect(html.indexOf("<h3>NexaOCP")).toBeLessThan(
+    html.indexOf("<h3>Task-Mate"),
+  );
+  expect(html).toContain("<span>OCP Group</span>");
+});

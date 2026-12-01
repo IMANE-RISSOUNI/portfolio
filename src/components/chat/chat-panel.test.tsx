@@ -65,3 +65,34 @@ it("shows three suggestions until a question is sent and offers email on a 503",
     "mailto:engineer@portfolio.test",
   );
 });
+
+it("displays successive text chunks from the chat endpoint", async () => {
+  const encoder = new TextEncoder();
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(
+      async () =>
+        new Response(
+          new ReadableStream({
+            start(controller) {
+              controller.enqueue(encoder.encode("Backend "));
+              controller.enqueue(encoder.encode("engineering"));
+              controller.close();
+            },
+          }),
+        ),
+    ),
+  );
+  render(
+    <ChatPanel
+      open
+      name="Imane Rissouni"
+      email="engineer@portfolio.test"
+      onClose={() => {}}
+    />,
+  );
+  fireEvent.click(
+    screen.getByRole("button", { name: "Which projects use FastAPI?" }),
+  );
+  expect(await screen.findByText("Backend engineering")).toBeTruthy();
+});

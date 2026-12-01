@@ -5,11 +5,12 @@ export const en = {
       "Explore Imane Rissouni’s work in backend development, full-stack applications and applied AI.",
   },
   nav: {
+    menu: "Menu",
     label: "Main navigation",
     home: "Back to top",
     open: "Open menu",
     close: "Close menu",
-    about: "About",
+    about: "About me",
     projects: "Projects",
     experience: "Experience",
     skills: "Skills",
@@ -29,16 +30,15 @@ export const en = {
   skip: "Skip to content",
   hero: {
     headline: "Let's cook.",
+    byline: "Engineering fieldnotes",
     introduction:
-      "I build backends, ship full-stack apps and make AI actually useful.",
-    availability: "Open to new opportunities",
+      "I’m {name}, a backend engineer building APIs, full-stack applications, and AI-powered products.",
     work: "See my work",
-    resume: "Download my resume",
+    resume: "Download my CV",
   },
   about: {
-    // Placeholder introduction for the owner to replace.
     introduction:
-      "I'm a software engineer with a state engineering degree in Computer Engineering from ENIAD-B, specialising in software engineering, AI, DevOps and databases. I've interned at Smart Maroc AI, OCP Group and GM-Soft, building REST APIs and full-stack products with FastAPI, ASP.NET Core, React and PostgreSQL.",
+      "I’m a software engineer specialising in backend development and AI-powered applications. I hold a state engineering degree in Computer Engineering from ENIAD-B. During my internships at Smart Maroc AI and OCP Group, I developed secure REST APIs and contributed backend features to an AI-powered HR assistant. I work with FastAPI, ASP.NET Core, PostgreSQL and Docker to build reliable services that support full-stack products.",
     basedIn: "Based in",
     languages: "Languages",
     spoken: "Arabic, French, English",
@@ -49,6 +49,12 @@ export const en = {
   },
   demo: "Live demo",
   demoFor: "Live demo for",
+  selectedWork: "Selected work",
+  contactHeading: "Get in touch.",
+  projectCarousel: {
+    page: "Go to project slide",
+    placeholder: "Screenshot coming soon",
+  },
   present: "Present",
   github: "GitHub",
   footer: "Site footer",

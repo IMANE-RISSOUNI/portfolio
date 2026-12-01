@@ -11,10 +11,7 @@ export function Skills({
   return (
     <section id="skills" className="section" aria-labelledby="skills-title">
       <h2 id="skills-title">{text.nav.skills}</h2>
-      <ul
-        lang="en"
-        className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4"
-      >
+      <ul lang="en" className="skill-index">
         {skills.map(({ category, items }) => (
           <li key={category}>
             <h3>{category}</h3>

@@ -1,5 +1,6 @@
 import type { Profile } from "@/lib/schemas";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import { CvLink } from "./cv-link";
 
 export function Contact({
   email,
@@ -8,7 +9,7 @@ export function Contact({
 }: Pick<Profile, "email" | "links"> & { text: Dictionary }) {
   return (
     <section id="contact" className="section" aria-labelledby="contact-title">
-      <h2 id="contact-title">{text.nav.contact}</h2>
+      <h2 id="contact-title">{text.contactHeading}</h2>
       <a href={`mailto:${email}`} className="accent-link email">
         {email}
       </a>
@@ -19,9 +20,7 @@ export function Contact({
         <a className="button" href={links.linkedin}>
           {text.nav.linkedin}
         </a>
-        <a className="button" href={links.cv} download>
-          {text.hero.resume}
-        </a>
+        <CvLink href={links.cv} label={text.hero.resume} />
       </div>
     </section>
   );

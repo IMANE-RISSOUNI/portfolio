@@ -64,10 +64,18 @@ export default async function Home({ params }: LocalePageProps) {
       />
       <main id="main-content" className="container" tabIndex={-1}>
         <Hero profile={profile} text={text.hero} />
-        <About location={profile.location} text={text} />
-        <Projects projects={projects} text={text} />
-        <Experience experiences={experiences} text={text} />
-        <Skills skills={skills} text={text} />
+        <Projects
+          projects={projects}
+          organizations={experiences
+            .filter((entry) => entry.type === "work")
+            .map((entry) => entry.organization)}
+          text={text}
+        />
+        <About profile={profile} text={text} />
+        <div className="record">
+          <Experience experiences={experiences} text={text} />
+          <Skills skills={skills} text={text} />
+        </div>
         <Contact email={profile.email} links={profile.links} text={text} />
       </main>
       <Footer

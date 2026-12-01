@@ -1,6 +1,7 @@
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import type { Profile } from "@/lib/schemas";
 import { HeroIllustration } from "./hero-illustration";
+import { CvLink } from "./cv-link";
 
 export function Hero({
   profile,
@@ -11,22 +12,17 @@ export function Hero({
 }) {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div>
-        {profile.availability.available && (
-          <div className="availability">
-            <span className="status-dot" aria-hidden="true" />
-            {text.availability}
-          </div>
-        )}
+      <div className="hero-copy">
+        <p className="byline">{text.byline}</p>
         <h1 id="hero-title">{text.headline}</h1>
-        <p className="hero-bio">{text.introduction}</p>
+        <p className="hero-bio">
+          {text.introduction.replace("{name}", profile.name.split(" ")[0])}
+        </p>
         <div className="actions">
           <a className="button primary" href="#projects">
-            {text.work}
+            {text.work} <span aria-hidden="true">↓</span>
           </a>
-          <a className="button" href={profile.links.cv} download>
-            {text.resume}
-          </a>
+          <CvLink href={profile.links.cv} label={text.resume} />
         </div>
       </div>
       <HeroIllustration />

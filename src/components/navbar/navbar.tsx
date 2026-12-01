@@ -9,8 +9,8 @@ import { LanguageToggle } from "./language-toggle";
 import { ThemeToggle } from "./theme-toggle";
 
 const sections = [
-  "about",
   "projects",
+  "about",
   "experience",
   "skills",
   "contact",
@@ -118,20 +118,7 @@ export function Navbar({
             else setOpen(true);
           }}
         >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            aria-hidden="true"
-          >
-            <path
-              d={open ? "M6 6l12 12M18 6 6 18" : "M4 6h16M4 12h16M4 18h16"}
-            />
-          </svg>
+          {text.nav.menu} <span aria-hidden="true">{open ? "×" : "⌄"}</span>
         </button>
         <div className="navbar-panel" id="navbar-panel" data-open={open}>
           <nav aria-label={text.nav.label}>
