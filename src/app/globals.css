@@ -578,20 +578,106 @@ small {
   font-size: 18px;
 }
 #contact {
-  background: var(--contact);
-  border-radius: 10px;
   padding: clamp(24px, 4vw, 60px);
   margin-bottom: 32px;
+  border-radius: 10px;
+  background: var(--contact);
 }
 #contact h2 {
-  font-size: clamp(44px, 6vw, 94px);
+  font-size: clamp(44px, 5vw, 80px);
+  margin-bottom: clamp(24px, 3vw, 44px);
+}
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+}
+.contact-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.contact-copy p {
+  max-width: 37ch;
+  color: var(--muted);
+}
+.contact-copy .contact-invitation {
+  font:
+    500 clamp(22px, 2vw, 34px)/1.2 var(--font-body),
+    Georgia,
+    serif;
+  color: var(--ink);
+}
+.contact-links {
+  margin-top: auto;
+  padding-top: 20px;
+}
+.contact-links .actions {
+  margin-top: 4px;
+  font-size: 0.94rem;
 }
 .email {
-  font-size: clamp(16px, 2.8vw, 44px);
-  color: var(--accent);
-  display: inline-block;
-  margin-top: 16px;
-  letter-spacing: -0.035em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.email svg {
+  flex: none;
+}
+.contact-form,
+.contact-form label {
+  display: grid;
+  min-width: 0;
+}
+.contact-form {
+  gap: 14px;
+}
+.contact-form label {
+  gap: 5px;
+  font-size: 0.875rem;
+  font-weight: 580;
+}
+.contact-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.contact-form :is(input, textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--muted);
+  border-radius: 3px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 400;
+}
+.contact-form textarea {
+  resize: vertical;
+}
+.contact-submit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.contact-submit button {
+  cursor: pointer;
+  margin-left: auto;
+  min-height: 44px;
+}
+@media (max-width: 760px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+  .contact-links {
+    padding-top: 0;
+  }
 }
 @media (max-width: 760px) {
   :root {

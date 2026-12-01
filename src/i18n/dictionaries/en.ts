@@ -47,6 +47,17 @@ export const en = {
   demo: "Live demo",
   demoFor: "Live demo for",
   selectedWork: "Selected work",
+  contactForm: {
+    invitation: "I’d love to hear from you.",
+    intro: "Have a role in mind or a question about my work? Drop me a line.",
+    firstName: "First name",
+    lastName: "Last name",
+    email: "Email",
+    message: "Message",
+    note: "Opens in your email app.",
+    submit: "Open email draft",
+    subject: "Portfolio enquiry",
+  },
   contactHeading: "Get in touch.",
   projectCarousel: {
     page: "Go to project slide",

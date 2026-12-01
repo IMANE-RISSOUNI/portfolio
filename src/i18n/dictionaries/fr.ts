@@ -49,6 +49,18 @@ export const fr = {
   demo: "Démo en ligne",
   demoFor: "Démo en ligne de",
   selectedWork: "Projets choisis",
+  contactForm: {
+    invitation: "Au plaisir d’échanger avec vous.",
+    intro:
+      "Une opportunité à me proposer ou une question sur mon travail ? Écrivez-moi.",
+    firstName: "Prénom",
+    lastName: "Nom",
+    email: "E-mail",
+    message: "Message",
+    note: "Le brouillon s’ouvre dans votre messagerie.",
+    submit: "Préparer l’e-mail",
+    subject: "Contact depuis le portfolio",
+  },
   contactHeading: "Contactez-moi.",
   projectCarousel: {
     page: "Aller à la diapositive",
