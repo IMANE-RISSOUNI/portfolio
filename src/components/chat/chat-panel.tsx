@@ -131,6 +131,7 @@ export default function ChatPanel({
     <dialog
       ref={dialogRef}
       className="chat-panel"
+      closedby="any"
       aria-label="AI assistant"
       onCancel={(event) => {
         event.preventDefault();
