@@ -42,7 +42,7 @@ it("shows three suggestions until a question is sent and offers email on a 503",
   );
   expect(document.activeElement).toBe(screen.getByRole("textbox"));
   const microphone = screen.getByRole("button", { name: "Voice input" });
-  expect(microphone.hasAttribute("disabled")).toBe(true);
+  expect(microphone.getAttribute("aria-disabled")).toBe("true");
   expect(microphone.getAttribute("aria-describedby")).toBe(
     screen.getByText("Voice input coming soon.").id,
   );
@@ -80,8 +80,8 @@ it("displays successive text chunks from the chat endpoint", async () => {
         new Response(
           new ReadableStream({
             start(controller) {
-              controller.enqueue(encoder.encode("Backend "));
-              controller.enqueue(encoder.encode("engineering"));
+              controller.enqueue(encoder.encode("**Backend "));
+              controller.enqueue(encoder.encode("engineering**"));
               controller.close();
             },
           }),
@@ -99,5 +99,7 @@ it("displays successive text chunks from the chat endpoint", async () => {
   fireEvent.click(
     screen.getByRole("button", { name: "Which projects use FastAPI?" }),
   );
-  expect(await screen.findByText("Backend engineering")).toBeTruthy();
+  expect((await screen.findByText("Backend engineering")).tagName).toBe(
+    "STRONG",
+  );
 });
