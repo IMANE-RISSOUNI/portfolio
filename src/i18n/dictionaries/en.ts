@@ -5,7 +5,6 @@ export const en = {
       "Explore Imane Rissouni’s work in backend development, full-stack applications and applied AI.",
   },
   nav: {
-    menu: "Menu",
     label: "Main navigation",
     home: "Back to top",
     open: "Open menu",

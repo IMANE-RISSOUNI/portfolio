@@ -7,7 +7,6 @@ export const fr = {
       "Découvrez les projets d’Imane Rissouni en développement backend, en applications full-stack et en IA appliquée.",
   },
   nav: {
-    menu: "Menu",
     label: "Navigation principale",
     home: "Retour en haut de la page",
     open: "Ouvrir le menu",

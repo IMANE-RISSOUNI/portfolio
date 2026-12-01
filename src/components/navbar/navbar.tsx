@@ -109,7 +109,20 @@ export function Navbar({
             else setOpen(true);
           }}
         >
-          {text.nav.menu} <span aria-hidden="true">{open ? "×" : "⌄"}</span>
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          >
+            <path d="M3 6h18" />
+            <path d="M3 12h18" />
+            <path d="M3 18h18" />
+          </svg>
         </button>
         <div className="navbar-panel" id="navbar-panel" data-open={open}>
           <nav aria-label={text.nav.label}>

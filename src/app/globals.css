@@ -693,16 +693,28 @@ small {
   font-variant-numeric: tabular-nums;
 }
 .mobile-toggle {
-  display: flex;
-  align-items: center;
-  gap: 7px;
   border: 1px solid var(--line);
-  border-radius: 24px;
-  padding-inline: 14px;
+  border-radius: 50%;
 }
-@media (min-width: 1024px) {
-  .mobile-toggle {
-    display: none;
+.mobile-toggle path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mobile-toggle[aria-expanded="true"] path:first-child {
+  transform: translateY(6px) rotate(45deg);
+}
+.mobile-toggle[aria-expanded="true"] path:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.mobile-toggle[aria-expanded="true"] path:last-child {
+  transform: translateY(-6px) rotate(-45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-toggle path {
+    transition:
+      transform 200ms ease-in-out,
+      opacity 150ms ease;
   }
 }
 @media (max-width: 400px) {
