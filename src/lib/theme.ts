@@ -1,21 +1,16 @@
-export type ThemeMode = "light" | "dark" | "system";
+export type Theme = "light" | "dark";
 export const themeQuery = "(prefers-color-scheme: dark)";
 
-export function themeMode(value: string | null): ThemeMode {
-  return value === "light" || value === "dark" ? value : "system";
+export function nextTheme(theme: Theme): Theme {
+  return theme === "light" ? "dark" : "light";
 }
 
-export function nextTheme(mode: ThemeMode): ThemeMode {
-  const next: Record<ThemeMode, ThemeMode> = {
-    light: "dark",
-    dark: "system",
-    system: "light",
-  };
-  return next[mode];
-}
-
-export function resolveTheme(mode: ThemeMode, dark: boolean): "light" | "dark" {
-  return mode === "system" ? (dark ? "dark" : "light") : mode;
+export function resolveTheme(
+  saved: string | null,
+  prefersDark: boolean,
+): Theme {
+  if (saved === "dark" || saved === "light") return saved;
+  return prefersDark ? "dark" : "light";
 }
 
 export const themeScript = `(()=>{let mode;try{mode=localStorage.getItem("theme")}catch{}document.documentElement.dataset.theme=mode==="light"||mode==="dark"?mode:matchMedia("${themeQuery}").matches?"dark":"light"})()`;

@@ -26,7 +26,6 @@ export const fr = {
     next: "Passer au mode",
     light: "Clair",
     dark: "Sombre",
-    system: "Système",
   },
   language: { code: "FR", switchTo: "Passer à l’anglais" },
   skip: "Aller au contenu",

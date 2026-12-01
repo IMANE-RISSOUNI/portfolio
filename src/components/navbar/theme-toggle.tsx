@@ -1,37 +1,44 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import {
   nextTheme,
   resolveTheme,
-  themeMode,
   themeQuery,
-  type ThemeMode,
+  type Theme,
 } from "../../lib/theme";
 
-let selectedMode: ThemeMode | undefined;
+let selectedMode: Theme | undefined;
 const eventName = "portfolio:theme";
 
-function getMode(): ThemeMode {
-  if (selectedMode) return selectedMode;
+function getTheme(): Theme {
+  const dark = window.matchMedia(themeQuery).matches;
   try {
-    return themeMode(localStorage.getItem("theme"));
+    return resolveTheme(selectedMode ?? localStorage.getItem("theme"), dark);
   } catch {
-    return "system";
+    return resolveTheme(selectedMode ?? null, dark);
   }
 }
 
 function subscribe(callback: () => void) {
-  window.addEventListener(eventName, callback);
-  window.addEventListener("storage", callback);
+  const media = window.matchMedia(themeQuery);
+  function update() {
+    document.documentElement.dataset.theme = getTheme();
+    callback();
+  }
+  media.addEventListener("change", update);
+  window.addEventListener(eventName, update);
+  window.addEventListener("storage", update);
+  update();
   return () => {
-    window.removeEventListener(eventName, callback);
-    window.removeEventListener("storage", callback);
+    media.removeEventListener("change", update);
+    window.removeEventListener(eventName, update);
+    window.removeEventListener("storage", update);
   };
 }
 
-function ThemeIcon({ mode }: { mode: ThemeMode }) {
+function ThemeIcon({ mode }: { mode: Theme }) {
   return (
     <svg
       width="20"
@@ -53,12 +60,6 @@ function ThemeIcon({ mode }: { mode: ThemeMode }) {
       {mode === "dark" && (
         <path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z" />
       )}
-      {mode === "system" && (
-        <>
-          <rect x="3" y="4" width="18" height="13" rx="2" />
-          <path d="M12 17v4m-4 0h8" />
-        </>
-      )}
     </svg>
   );
 }
@@ -66,25 +67,10 @@ function ThemeIcon({ mode }: { mode: ThemeMode }) {
 export function ThemeToggle({ text }: { text: Dictionary["theme"] }) {
   const mode = useSyncExternalStore(
     subscribe,
-    getMode,
-    () => "system" as const,
+    getTheme,
+    () => "light" as const,
   );
   const next = nextTheme(mode);
-
-  useEffect(() => {
-    const media = window.matchMedia(themeQuery);
-    const apply = () => {
-      document.documentElement.dataset.theme = resolveTheme(
-        getMode(),
-        media.matches,
-      );
-    };
-    apply();
-    if (mode !== "system") return;
-
-    media.addEventListener("change", apply);
-    return () => media.removeEventListener("change", apply);
-  }, [mode]);
 
   return (
     <button
@@ -92,16 +78,13 @@ export function ThemeToggle({ text }: { text: Dictionary["theme"] }) {
       className="nav-icon"
       aria-label={`${text.label}: ${text[mode]}. ${text.next} ${text[next]}.`}
       onClick={() => {
+        const choice = nextTheme(getTheme());
         try {
-          localStorage.setItem("theme", next);
+          localStorage.setItem("theme", choice);
           selectedMode = undefined;
         } catch {
-          selectedMode = next;
+          selectedMode = choice;
         }
-        document.documentElement.dataset.theme = resolveTheme(
-          next,
-          window.matchMedia(themeQuery).matches,
-        );
         window.dispatchEvent(new Event(eventName));
       }}
     >

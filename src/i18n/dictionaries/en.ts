@@ -24,7 +24,6 @@ export const en = {
     next: "Switch to",
     light: "Light",
     dark: "Dark",
-    system: "System",
   },
   language: { code: "EN", switchTo: "Switch to French" },
   skip: "Skip to content",

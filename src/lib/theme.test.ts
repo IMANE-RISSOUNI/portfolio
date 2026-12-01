@@ -1,17 +1,17 @@
 import { expect, it } from "vitest";
-import { nextTheme, resolveTheme, themeMode } from "./theme";
+import { nextTheme, resolveTheme } from "./theme";
 
-it("cycles light to dark to system to light", () => {
+it.each([null, "system", "invalid"])(
+  "follows the device with preference %s",
+  (saved) => {
+    expect(resolveTheme(saved, true)).toBe("dark");
+    expect(resolveTheme(saved, false)).toBe("light");
+  },
+);
+
+it("toggles directly between light and dark and honors a saved choice", () => {
   expect(nextTheme("light")).toBe("dark");
-  expect(nextTheme("dark")).toBe("system");
-  expect(nextTheme("system")).toBe("light");
-});
-
-it("honors explicit modes and follows the OS in system mode", () => {
-  expect(themeMode(null)).toBe("system");
-  expect(themeMode("invalid")).toBe("system");
+  expect(nextTheme("dark")).toBe("light");
   expect(resolveTheme("light", true)).toBe("light");
   expect(resolveTheme("dark", false)).toBe("dark");
-  expect(resolveTheme("system", true)).toBe("dark");
-  expect(resolveTheme("system", false)).toBe("light");
 });
