@@ -41,6 +41,11 @@ it("shows three suggestions until a question is sent and offers email on a 503",
     />,
   );
   expect(document.activeElement).toBe(screen.getByRole("textbox"));
+  const microphone = screen.getByRole("button", { name: "Voice input" });
+  expect(microphone.hasAttribute("disabled")).toBe(true);
+  expect(microphone.getAttribute("aria-describedby")).toBe(
+    screen.getByText("Voice input coming soon.").id,
+  );
   const suggestion = screen.getByRole("button", {
     name: "What are Imane's main skills?",
   });

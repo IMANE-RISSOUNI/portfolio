@@ -2,6 +2,8 @@
 
 import { type FormEvent, useEffect, useRef, useState } from "react";
 
+import { AssistantMark } from "./assistant-mark";
+
 type Message = { role: "user" | "assistant"; content: string };
 type Failure = "limited" | "unavailable";
 
@@ -121,31 +123,14 @@ export default function ChatPanel({
     >
       <header className="chat-header">
         <div>
-          <h2>
-            <svg
-              width="21"
-              height="21"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="4" y="8" width="16" height="12" rx="3" />
-              <path d="M12 8V4h-2M2 13h2m16 0h2M9 13v2m6-2v2" />
-            </svg>
-            Ask about my work.
-          </h2>
-          <p>
-            Answers come from this portfolio&apos;s content. AI can make
-            mistakes.
-          </p>
-          <a href="#chat-provider-note">Third-party AI processing</a>
-          <p id="chat-provider-note" tabIndex={-1}>
-            Your messages are processed by a third-party AI provider.
-          </p>
+          <h2>{name.split(" ")[0]}’s AI assistant</h2>
+          <details className="chat-info">
+            <summary>About this assistant</summary>
+            <p>
+              Answers come from this portfolio’s content. AI can make mistakes.
+              Your messages are processed by a third-party AI provider.
+            </p>
+          </details>
         </div>
         <button
           className="chat-icon-button chat-close"
@@ -177,7 +162,16 @@ export default function ChatPanel({
       >
         {messages.length === 0 && (
           <div className="chat-suggestions" aria-label="Suggested questions">
-            <p>Ask a question or try a suggestion.</p>
+            <div className="chat-intro">
+              <div className="chat-avatar" aria-hidden="true">
+                <AssistantMark />
+              </div>
+              <h3>What would you like to know?</h3>
+              <p>
+                Ask me about {name.split(" ")[0]}’s projects, skills, or
+                experience.
+              </p>
+            </div>
             {[
               `What are ${name.split(" ")[0]}'s main skills?`,
               "Which projects use FastAPI?",
@@ -191,7 +185,7 @@ export default function ChatPanel({
                   void send(question);
                 }}
               >
-                {question}
+                {question} <span aria-hidden="true">↗</span>
               </button>
             ))}
           </div>
@@ -232,6 +226,27 @@ export default function ChatPanel({
           onChange={(event) => setInput(event.target.value)}
         />
         <button
+          className="chat-icon-button chat-mic"
+          type="button"
+          disabled
+          aria-label="Voice input"
+          aria-describedby="chat-voice-note"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <rect x="9" y="2" width="6" height="13" rx="3" />
+            <path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v4m-3 0h6" />
+          </svg>
+        </button>
+        <button
           className="button primary chat-icon-button"
           type="submit"
           aria-label="Send"
@@ -263,6 +278,7 @@ export default function ChatPanel({
             Stop
           </button>
         )}
+        <small id="chat-voice-note">Voice input coming soon.</small>
       </form>
     </dialog>
   );
