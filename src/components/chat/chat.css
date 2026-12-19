@@ -173,10 +173,6 @@
   border-color: var(--accent);
 }
 
-.chat-form {
-  border-top: 1px solid var(--line);
-}
-
 .chat-form input {
   flex: 1;
   min-width: 0;
@@ -201,9 +197,6 @@
 }
 .chat-launcher svg {
   width: 33px;
-}
-.chat-form .button {
-  padding: 0 10px;
 }
 .chat-header p,
 .chat-message-assistant {
@@ -329,7 +322,7 @@
   background: var(--bg);
 }
 .chat-compose-pill:focus-within {
-  box-shadow: 0 0 12px 2px color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: var(--input-focus-glow);
 }
 .chat-compose-pill input {
   border: 0;
@@ -345,20 +338,19 @@
     outline: 2px solid Highlight;
   }
 }
-.chat-compose-pill .chat-icon-button,
-.chat-mic {
+.chat-form .chat-icon-button {
+  /* Inset the visible disc while retaining the 44px touch target. */
+  border: 7px solid transparent;
   border-radius: 50%;
-}
-.chat-stop {
-  background: var(--accent);
+  padding: 0;
+  background-color: var(--accent);
+  background-clip: padding-box;
   color: var(--accent-ink);
 }
 .chat-voice {
   position: relative;
 }
 .chat-mic {
-  color: var(--accent-ink);
-  background: var(--accent);
   cursor: help;
 }
 #chat-voice-note {

@@ -14,10 +14,9 @@ export function ContactForm({
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
     const value = (key: string) => String(fields.get(key) ?? "").trim();
-    const signature = [value("firstName"), value("lastName")]
-      .filter(Boolean)
-      .join(" ");
-    const body = [value("message"), "", signature, value("email")].join("\r\n");
+    const body = [value("message"), "", value("fullName"), value("email")].join(
+      "\r\n",
+    );
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(text.subject)}&body=${encodeURIComponent(body)}`;
   }
 
@@ -29,19 +28,20 @@ export function ContactForm({
       encType="text/plain"
       onSubmit={openDraft}
     >
-      <div className="contact-names">
-        <label>
-          {text.firstName}
-          <input name="firstName" autoComplete="given-name" maxLength={80} />
-        </label>
-        <label>
-          {text.lastName}
-          <input name="lastName" autoComplete="family-name" maxLength={80} />
-        </label>
-      </div>
+      <label>
+        {text.fullName} *
+        <input
+          placeholder={text.nameHint}
+          name="fullName"
+          autoComplete="name"
+          required
+          maxLength={160}
+        />
+      </label>
       <label>
         {text.email} *
         <input
+          placeholder={text.emailHint}
           type="email"
           name="email"
           autoComplete="email"
@@ -51,14 +51,29 @@ export function ContactForm({
       </label>
       <label>
         {text.message} *
-        <textarea name="message" rows={4} required maxLength={2000} />
+        <textarea
+          placeholder={text.messageHint}
+          name="message"
+          rows={4}
+          required
+          maxLength={2000}
+        />
       </label>
-      <div className="contact-submit">
-        <small>{text.note}</small>
-        <button className="button primary" type="submit">
-          {text.submit}
-        </button>
-      </div>
+      <button className="button primary contact-submit" type="submit">
+        <svg
+          aria-hidden="true"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinejoin="round"
+        >
+          <path d="m21 3-7 18-4-7-7-4 18-7ZM21 3 10 14" />
+        </svg>
+        {text.submit}
+      </button>
     </form>
   );
 }

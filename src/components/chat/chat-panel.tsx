@@ -265,7 +265,7 @@ export default function ChatPanel({
           />
           {!streaming && (
             <button
-              className="button primary chat-icon-button"
+              className="chat-icon-button"
               type="submit"
               aria-label="Send"
               disabled={streaming || !input.trim()}

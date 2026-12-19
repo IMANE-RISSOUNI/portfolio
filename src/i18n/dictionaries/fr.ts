@@ -50,18 +50,21 @@ export const fr = {
   demoFor: "Démo en ligne de",
   selectedWork: "Projets choisis",
   contactForm: {
-    invitation: "Au plaisir d’échanger avec vous.",
     intro:
-      "Une opportunité à me proposer ou une question sur mon travail ? Écrivez-moi.",
-    firstName: "Prénom",
-    lastName: "Nom",
+      "Vous souhaitez me parler d’un projet, me proposer une collaboration ou un poste qui correspond à mon profil, ou simplement me poser une question ? N’hésitez pas à m’écrire.",
+    fullName: "Nom complet",
+    cvDetail: "Obtenir une copie de mon CV (PDF)",
     email: "E-mail",
     message: "Message",
-    note: "Le brouillon s’ouvre dans votre messagerie.",
-    submit: "Préparer l’e-mail",
+    submit: "Envoyer le message",
+    nameHint: "Votre nom",
+    emailHint: "vous@exemple.fr",
+    messageHint:
+      "Parlez-moi de votre projet, de votre idée ou de votre proposition…",
+    cvLabel: "Télécharger le CV",
     subject: "Contact depuis le portfolio",
   },
-  contactHeading: "Contactez-moi.",
+  contactHeading: "Construisons quelque chose ensemble.",
   projectCarousel: {
     page: "Aller à la diapositive",
     placeholder: "Capture d’écran à venir",
